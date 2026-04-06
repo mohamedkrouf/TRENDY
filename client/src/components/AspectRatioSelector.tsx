@@ -16,22 +16,22 @@ const AspectRatioSelector = ({value, onChange} : {value: AspectRatio; onChange: 
             Aspect Ratio
         </label>
         <div className="flex flex-wrap gap-2">
-            {aspectRatios.map((ratio) => (
+            {aspectRatios.map((ratio) => {
                 const selected = value === ratio
                 
                 return (
-                <button key={ratio} onClick={() => onChange(ratio)} className={`flex items-center gap-2 px-3 py-2 rounded-lg border ${selected ? 'bg-pink-500/20 border-pink-500' : 'bg-white/8 border-white/12'} hover:bg-white/12 transition-colors`}>
+                <button key={ratio} type="button" onClick={() => onChange(ratio)} className={`flex items-center gap-2 px-5 py-2.5 text-sm rounded-md border transition border-white/10 ${selected ? 'bg-pink-500/20 border-pink-500' : 'bg-white/8 border-white/12'} transition-colors`}>
                     {iconMap[ratio]}
-                    <span className="text-sm text-zinc-200">{ratio}</span>
+                    <span className="text-sm text-zinc-200 tracking-widest">{ratio}</span>
                 </button>
-            ))}
+            )})}
 
         </div>
            
         
 
     </div>
-  )
+    )
 }
 
 export default AspectRatioSelector

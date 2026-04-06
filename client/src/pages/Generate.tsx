@@ -1,8 +1,9 @@
 import { useState } from "react"
 import { useParams } from "react-router-dom"
-import type { IThumbnail } from "../assets/assets"
+import { colorSchemes, type AspectRatio, type IThumbnail, type ThumbnailStyle } from "../assets/assets"
 import SoftBackdrop from "../components/SoftBackdrop"
 import { button } from "motion/react-client"
+import AspectRatioSelector from "../components/AspectRatioSelector"
 
 const Generate = () => {
   const {id} = useParams()
@@ -11,6 +12,12 @@ const Generate = () => {
   const [additionalDetails, setAdditionalDetails] = useState('')
   const [thumbnail, setThumbnail] = useState<IThumbnail | null>(null)
 
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>('16:9')
+  const [colorSchemeId, setColorSchemeId] = useState<string>(colorSchemes[0].id)
+  const [style, setStyle] = useState<ThumbnailStyle>('Bold & Graphic')
+
+  const [styleDropdownOpen, setStyleDropdownOpen] = useState(false)/* the state of the dropdown menu */
+  
   return (
     <>
     <SoftBackdrop/>
@@ -26,10 +33,10 @@ const Generate = () => {
                 <p className="text-sm text-zinc-400">Describe your vision and let AI bring it to life</p>
               </div>
 
-              <div className="spacee-y-5">
+              <div className="space-y-5">
                 {/* input field */}
                 <div className="space-y-2">
-                  <label htmlFor="title" className="blocktext-sm font-medium text-zinc-300">Title or Topic</label>
+                  <label htmlFor="title" className="block text-sm font-medium text-zinc-300">Title or Topic</label>
                   <input
                     type="text"
                     id="title"
@@ -48,6 +55,7 @@ const Generate = () => {
                   </div>
                 </div>
                 {/* aspect ration selector */}
+                <AspectRatioSelector value={aspectRatio} onChange={setAspectRatio} />
                 {/* style selector */}
                 {/* color scheme selector */}
 

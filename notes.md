@@ -19,3 +19,6 @@ login page is simply a component
 ->1.02.00 doing the generate page code 
 
 ->1.16.00 in the generate page for the input field of those aspect ration selector, style selector, color scheme selector we are going to make them as components
+-> to 1.29 he just finished aspect ratio selector basically he its a react type he imported it showed them as icons in the frontend and also imoported a lot of assests from assets.tsx in the assets folder  
+
+# any inserted text in the text area in the generated page will be encapsulated through some customized promptssss inshallah and alhamdulillah

@@ -15,3 +15,7 @@ login page is simply a component
 
 -> min 50 doing the login page from prebuilt ui 
 ->1hour just finished setting up the login page , the softbackdrop is the background image 
+
+->1.02.00 doing the generate page code 
+
+->1.16.00 in the generate page for the input field of those aspect ration selector, style selector, color scheme selector we are going to make them as components

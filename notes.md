@@ -22,3 +22,17 @@ login page is simply a component
 -> to 1.29 he just finished aspect ratio selector basically he its a react type he imported it showed them as icons in the frontend and also imoported a lot of assests from assets.tsx in the assets folder  
 
 # any inserted text in the text area in the generated page will be encapsulated through some customized promptssss inshallah and alhamdulillah
+
+
+-> 1.36.00 doing the style selector w ehave two records one for the style description u can changelater and for the style icons fl style descriptor.tsx fl return fama faza mta3 tailwind .join berjouliya semha
+
+
+-> dont forget the style selectore text and the links at the footer 
+
+-> 1.45 we move to the color scheme selector
+    we already have the colorschemes in the assets 
+### everything u see kinda random imported its problay in the assets
+the component like the others is kinda crazy but in the end theyre all a lot of tailwind classes when reading the component look at the app at the same time 
+
+
+## beware of suspicious imports 

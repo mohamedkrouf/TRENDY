@@ -4,6 +4,8 @@ import { colorSchemes, type AspectRatio, type IThumbnail, type ThumbnailStyle } 
 import SoftBackdrop from "../components/SoftBackdrop"
 import { button } from "motion/react-client"
 import AspectRatioSelector from "../components/AspectRatioSelector"
+import StyleSelector from "../components/StyleSelector"
+import ColorSchemeSelector from "../components/ColorSchemeSelector"
 
 const Generate = () => {
   const {id} = useParams()
@@ -37,6 +39,7 @@ const Generate = () => {
                 {/* input field */}
                 <div className="space-y-2">
                   <label htmlFor="title" className="block text-sm font-medium text-zinc-300">Title or Topic</label>
+                  
                   <input
                     type="text"
                     id="title"
@@ -47,17 +50,20 @@ const Generate = () => {
                     400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
                     placeholder="E.g., The Future of AI in Healthcare"
                   />
+                  
                   <div className="flex justify-end">
                     <span className="text-xs text-zinc-400">
                       {title.length}/100{/* indicates the lenght of the input text */}
-
-                    </span>
+                      </span>
                   </div>
+                
                 </div>
                 {/* aspect ration selector */}
                 <AspectRatioSelector value={aspectRatio} onChange={setAspectRatio} />
                 {/* style selector */}
+                <StyleSelector value={style} onChange={setStyle} isOpen={styleDropdownOpen} setIsOpen={setStyleDropdownOpen} />
                 {/* color scheme selector */}
+                <ColorSchemeSelector value={colorSchemeId} onChange={setColorSchemeId} />
 
                 
                 {/* details */}

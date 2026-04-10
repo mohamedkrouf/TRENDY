@@ -12,8 +12,7 @@ const ColorSchemeSelector = ({value, onChange} : {value: string; onChange: (colo
                     key={scheme.id}
                     type="button"
                     onClick={()=>onChange(scheme.id)}
-                    className={`relative rounded-lg transition-all h-10 w-10 rounded-full border-2 ${value === scheme.name && 'ring-2 ring-pink-500'}`}
-                    /* added the last 4 prop to the classname */
+                    className={`relative rounded-lg transition-all  ${value === scheme.id && 'ring-2 ring-pink-500'}`}
                     title={scheme.name}
                 
                 >

@@ -1,11 +1,13 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
-import { colorSchemes, type AspectRatio, type IThumbnail, type ThumbnailStyle } from "../assets/assets"
+import { colorSchemes, dummyThumbnails, type AspectRatio, type IThumbnail, type ThumbnailStyle } from "../assets/assets"
 import SoftBackdrop from "../components/SoftBackdrop"
 import { button } from "motion/react-client"
 import AspectRatioSelector from "../components/AspectRatioSelector"
 import StyleSelector from "../components/StyleSelector"
 import ColorSchemeSelector from "../components/ColorSchemeSelector"
+import PreviewPanel from "../components/PreviewPanel"
+
 
 const Generate = () => {
   const {id} = useParams()
@@ -19,6 +21,32 @@ const Generate = () => {
   const [style, setStyle] = useState<ThumbnailStyle>('Bold & Graphic')
 
   const [styleDropdownOpen, setStyleDropdownOpen] = useState(false)/* the state of the dropdown menu */
+  
+  /* the generation function */
+  const  handleGenerate = async () => {
+    if (!title) return;
+    
+  }
+  
+  const fetchThumbnail = async () => {
+    if(id){
+      /* basically will load the info about the opened thumbnail and set the components to the opened thumbnail data */
+      const thumbnail : any = dummyThumbnails.find((thumb) => thumb._id === id)
+      setThumbnail(thumbnail)
+      setAdditionalDetails(thumbnail.user_prompt)
+      setTitle(thumbnail.title)
+      setColorSchemeId(thumbnail.color_scheme)
+      setAspectRatio(thumbnail.aspect_ratio)
+      setStyle(thumbnail.style)
+      setLoading(false)
+    }
+  }
+  /* the fetch Thumbnail function will be executed whenever we have an id of thumbnail */
+  useEffect(()=>{
+    if(id){
+      fetchThumbnail()
+    }
+  },[id])
   
   return (
     <>
@@ -51,7 +79,7 @@ const Generate = () => {
                     placeholder="E.g., The Future of AI in Healthcare"
                   />
                   
-                  <div className="flex justify-end">
+                  <div className="flex justify-end">  
                     <span className="text-xs text-zinc-400">
                       {title.length}/100{/* indicates the lenght of the input text */}
                       </span>
@@ -84,7 +112,7 @@ const Generate = () => {
               
               {/* Butoon (will be displayed whenever the id is not available*/}
               {!id && (
-                <button className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-pink-500 to-red-600 hover:from-red-700 disabled:cursor-not-allowed transition-colors">
+                <button onClick={handleGenerate} className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-pink-500 to-red-600 hover:from-red-700 disabled:cursor-not-allowed transition-colors">
                   {loading ?'Generating...' : 'Generate'}
                 </button>
               )}
@@ -92,8 +120,11 @@ const Generate = () => {
             </div>  
           {/* right panel */}
             <div>
-              
-            </div>
+                <div className="p-6 rounded-2xl bg-white/8 border border-white/10 shadow-xl">
+                  <h2>Preview</h2>
+                  <PreviewPanel thumbnail={thumbnail} isLoading={loading} aspectRatio={aspectRatio} />  
+                </div>
+            </div> 
         </div>
 
       </main>

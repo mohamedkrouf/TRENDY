@@ -36,3 +36,16 @@ the component like the others is kinda crazy but in the end theyre all a lot of 
 
 
 ## beware of suspicious imports 
+
+
+-> 1.52 we move to the right panet of the generate page 
+->1.59 doing the perview panel and maybe there the button will be added inshallah 
+# when downloading the image doesnt work go to preview panel like 16
+
+-> 2.04 finished preview panel
+
+
+-> 2.6 is going to create a fetch function to provide the access to generate/ThumbnailId (like open a specific thumbnail from mygenerations)(in generate.tsx)
+###  -> 2.7 also going to create the ai generation function
+
+-> 2.17 doing the my generations page

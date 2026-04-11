@@ -49,3 +49,10 @@ the component like the others is kinda crazy but in the end theyre all a lot of 
 ###  -> 2.7 also going to create the ai generation function
 
 -> 2.17 doing the my generations page
+
+-> 2.34 doing the mygenerations page details for each image 
+
+# one thing to do inshallah is to change the thumb1-n like the image displayed when you open my generations page 
+
+
+-> 2.43 just finished the my generations page and going to do the youtube layout page

@@ -1,12 +1,22 @@
 import { useEffect, useState } from "react"
 import SoftBackdrop from "../components/SoftBackdrop"
 import { dummyThumbnails, type IThumbnail } from "../assets/assets"
+import { Link, useNavigate } from "react-router-dom"
+import { ArrowUpRight, DownloadIcon, TrashIcon } from "lucide-react"
 
 const MyGeneration = () => {
   /* we need a loading state if the tumb are availabe & !loading -> displayed else display generating ... or no thumb generated yet */
   const [thumbnails, setThumbnails] = useState<IThumbnail[]>([])
   const [loading, setLoading] = useState(false)
-  
+
+  const aspectRatioClassMap : Record<string, string> = {
+    '16:9': 'aspect-video',
+    '1:1': 'aspect-square',
+    '9:16': 'aspect-[9/16]'
+  }
+
+  const navigate = useNavigate()
+
   /* a func to fetch thumbnail (from dummydate for the moment) */
   const fetchThumbnails = async () => {
     setThumbnails(dummyThumbnails as unknown as IThumbnail[])
@@ -16,7 +26,7 @@ const MyGeneration = () => {
   const handleDownload = (image_url: string) => {
     /* this is claude generated code */
     try {
-      window.open(image_url, '_blank');/* open the image in a new tab */
+      /* window.open(image_url, '_blank'); *//* open the image in a new tab */
       /*  */
       const link = document.createElement('a');
       link.href = image_url;
@@ -57,6 +67,74 @@ const MyGeneration = () => {
             ))}
           </div>
         )}
+
+        {/* empty state */}
+        {/* there is no thumbnails */}
+        {!loading && thumbnails.length === 0 && (
+          <div className="text-center py-24">
+              <h3 className="text-lg font-semibold text-zinc-200">No thumbnails yet</h3>
+              <p className="text-sm text-zinc-400 mt-2">Generate your first thumbnail to see it here</p>
+          </div>
+        )}
+
+        {/* Thumbnail Grid */}
+        {!loading && thumbnails.length > 0 && (
+          <div className="columns-1 sm:columns-2 lg:columns-3 2xl:columns-4 gap-8">
+            {thumbnails.map((thumb:IThumbnail)=>{
+              const aspectClass = aspectRatioClassMap[thumb.aspect_ratio || '16:9'] 
+              return (
+                <div key={thumb._id} onClick={()=>navigate(`/generate/${thumb._id}`)} className={`mb-8 group relative rounded-2xl bg-white/6 border border-white/10 
+                transition shadow-xl break-inside-avoid cursor-pointer ${aspectClass}`}>
+                  {/* image */}
+                  <div className={`relative rounded-t-2xl overflow-hidden ${aspectClass} bg-black`}>
+                  {thumb.image_url? (
+                    <img src={thumb.image_url} alt={thumb.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"/>
+                    
+                  ) : (
+                    <div className="flex items-center justify-center w-full h-full p-4 text-sm text-zinc-400">
+                      {thumb.isGenerating ? 'Generating...' : 'No preview available'}
+                    </div>
+                  )}
+
+                  {thumb.isGenerating && (
+                    <div className="absolute inset-0 flex items-center justify-center text-sm font-medium bg-black/50 text-white">
+                      Generating...
+                    </div>
+                  )}
+
+                  </div>
+
+                  {/* content (like details for the page (delete, edit, download, title, aspect ratio)) */}
+
+                  <div className="p-4 space-y-2">
+                    <h3 className="text-sm font-semibold text-zinc-100 line-clamp-2">{thumb.title}</h3>
+                    <div className="flex flex-wrap gap-2 text-xs text-zinc-400">
+                      {/* thumbnail style, color scheme, aspect ratio */}
+                      <span className="px-2 py-0.5 rounded bg-white/8">{thumb.style}</span>
+                      <span className="px-2 py-0.5 rounded bg-white/8">{thumb.color_scheme}</span>
+                      <span className="px-2 py-0.5 rounded bg-white/8">{thumb.aspect_ratio}</span>
+                    </div>
+                    <p className="text-xs text-zinc-400">{new Date(thumb.createdAt!).toDateString()}</p>
+
+                  </div>
+                  
+                  <div onClick={(e)=>e.stopPropagation()} className="absolute bottom-2 right-2 max-sm:flex sm:hidden group-hover:flex gap-1.5 transition-opacity">
+                    {/* delete icon */}
+                    <TrashIcon onClick={()=>handleDelete(thumb._id)} className="size-6 bg-black/50 p-1 rounded hover:bg-red-600 transition-colors"/>
+                    {/* download icon */}
+                    <DownloadIcon onClick={()=>handleDownload(thumb.image_url!)} className="size-6 bg-black/50 p-1 rounded hover:bg-red-600 transition-colors"/>
+                    {/* arrow up right icon (preview in yt layout)*/}
+                    <Link target="_blank" to={`/preview?thumbnail_url=${thumb.image_url}&title=${thumb.title}`}>
+                      <ArrowUpRight className="size-6 bg-black/50 p-1 rounded hover:bg-red-600 transition-colors"/>
+                    </Link>
+                  </div>
+ 
+                </div>
+              )
+            })}
+          </div>
+        )}
+      
       </div>
     </>
   )

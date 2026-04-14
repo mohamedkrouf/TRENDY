@@ -207,7 +207,7 @@ export const yt_html = `
                 <div class="flex items-center gap-4">
                     <button class="flex items-center gap-1 px-3 py-1 border border-ytBorder rounded-full"><i data-lucide="plus"></i> Create</button>
                     <i data-lucide="bell"></i>
-                    <img src="https://i.pravatar.cc/40" class="size-8 rounded-full" />
+                    <img src="https://i.pinimg.com/1200x/ae/7a/44/ae7a44ba1c3e6732ba4ba4998cb9ac0a.jpg" class="size-8 rounded-full" />
                 </div>
             </header>
 
@@ -226,9 +226,9 @@ export const yt_html = `
                         <a class="flex items-center gap-4 px-3 py-2 rounded-lg hover:bg-yt2"><i data-lucide="thumbs-up"></i> Liked videos</a>
                         <hr class="border-ytBorder" />
                         <p class="px-3 text-xs text-gray-400 uppercase">Subscriptions</p>
-                        <a target="_blank" href="https://www.youtube.com/@GreatStackDev?sub_confirmation=1" class="flex items-center gap-4 px-3 py-2 rounded-lg hover:bg-yt2"> <img src="https://greatstack.dev/favicon.ico" class="rounded-full size-7" /> GreatStack </a>
+                        <a target="_blank" href="https://www.youtube.com/@MOHAMEDKROUF0?sub_confirmation=1" class="flex items-center gap-4 px-3 py-2 rounded-lg hover:bg-yt2"> <img src="https://i.pinimg.com/1200x/ae/7a/44/ae7a44ba1c3e6732ba4ba4998cb9ac0a.jpg" class="rounded-full size-7" /> Mohamed Krouf</a>
                         
-                        <a class="flex items-center gap-4 px-3 py-2 rounded-lg hover:bg-yt2"> <img src="https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2023.ico" class="rounded-full size-7" /> Netflix </a>
+                        <a class="flex items-center gap-4 px-3 py-2 rounded-lg hover:bg-yt2"> <img src="https://i.pinimg.com/1200x/70/c1/ba/70c1ba43c866713b253d56718d768abe.jpg" class="rounded-full size-7" /> PewDiePie </a>
                         <a class="flex items-center gap-4 px-3 py-2 rounded-lg hover:bg-yt2"> <img src="https://images.google.com/images/branding/googleg/1x/googleg_standard_color_128dp.png" class="rounded-full size-7" /> Google </a>
                     </nav>
                 </aside>
@@ -287,10 +287,10 @@ export const yt_html = `
                         <article>
                             <img src="%%THUMBNAIL_URL%%" class="rounded-xl aspect-video object-top" />
                             <div class="flex gap-3 mt-3">
-                                <img src="https://i.pravatar.cc/36?4" class="rounded-full h-9 w-9" />
+                                <img src="https://i.pinimg.com/1200x/ae/7a/44/ae7a44ba1c3e6732ba4ba4998cb9ac0a.jpg" class="rounded-full h-9 w-9" />
                                 <div>
                                     <h3 class="font-semibold line-clamp-2">%%TITLE%%</h3>
-                                    <p class="text-sm text-gray-400">Neo TY Channel</p>
+                                    <p class="text-sm text-gray-400">Mohamed Krouf</p>
                                     <p class="text-sm text-gray-400">2.3M views • 12 days ago</p>
                                 </div>
                             </div>

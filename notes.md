@@ -56,3 +56,20 @@ the component like the others is kinda crazy but in the end theyre all a lot of 
 
 
 -> 2.43 just finished the my generations page and going to do the youtube layout page
+
+-> too change any info in the yt preview page go and change the html in the assets.tsx
+
+-> 2.48 we have a problem we open mygenerations page for exam we scroll to bottom than we go to generate page we still in the bottom of the new opened page : we fixed it in app.jsx using useEffect
+
+# -> 2.50 frontend is completed in the tutorial what is missing (contact page, bottom urls, stripe payment, google signin, see how it works video, regenerate page(optional))
+
+
+# now going to create the backend server
+to create an express server using typescript go to his notes repo in his github (https://github.com/GreatStackDev/notes/blob/main/Basic_Express_with_Typescript.md)
+
+
+# after setting up the server folder with basic config 
+# -> 3.00 we are going to connect backend to mongodb
+
+-> 3.09 we now finished setting up the express server with mongodb db 
+-> now we are going to move to setting up user authontification

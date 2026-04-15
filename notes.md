@@ -81,3 +81,6 @@ to create an express server using typescript go to his notes repo in his github 
 (for user authentification hes going to use express sessions)
 
 -> 3.16 to encrypt the user password we are going to use package bcrypt    
+
+->3.22 so we just added session to track the user authentification u can read server.ts and now we are going to create a controller 
+in order to manipulate the user data 

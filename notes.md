@@ -73,3 +73,11 @@ to create an express server using typescript go to his notes repo in his github 
 
 -> 3.09 we now finished setting up the express server with mongodb db 
 -> now we are going to move to setting up user authontification
+
+
+# first in order to store the user in the db we need to create the model first 
+
+-> 3.15 finished creating the user.ts now hes going to add the functions to manipulate the user data
+(for user authentification hes going to use express sessions)
+
+-> 3.16 to encrypt the user password we are going to use package bcrypt    

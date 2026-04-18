@@ -84,3 +84,9 @@ to create an express server using typescript go to his notes repo in his github 
 
 ->3.22 so we just added session to track the user authentification u can read server.ts and now we are going to create a controller 
 in order to manipulate the user data 
+-> 3.32 finished creating the register user that will register a user or create a new account for user after account creation the user will get saved in the db and it will also add the data into the reqeust session and will return the info in the response 
+-> 3.22 now creating the controller for user login
+
+-> 3.36 controller for user logout
+-> 3.40 creating the verifyUser controller "now we have to protect the function we have to create a middleware that will get executed before executing this function" 
+->3.40 middleware folder creation 

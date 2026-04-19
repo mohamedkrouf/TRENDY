@@ -90,3 +90,12 @@ in order to manipulate the user data
 -> 3.36 controller for user logout
 -> 3.40 creating the verifyUser controller "now we have to protect the function we have to create a middleware that will get executed before executing this function" 
 ->3.40 middleware folder creation 
+-> 3.42 finished the auth.ts middleware now going to create the auth routes (api routes)
+
+-> 3.45 finished the authrouter(api routes) and we re going to add it to the main file (server.ts)
+
+-> 3.53 finished testing all the apis now gonna create the controller for generating the thumbnail
+-> first create the model
+
+->4.01 finished creating the thumbnail model now going to create the controller inshallah
+## for model generation u can either use gemini (for now to finish this) or wether qwen (100 image for $3.5) or tiktok new model for image creating (gives some 50 free images, and there is maybe some alibaba student subscription) . for image storage u can use what claude recommended it looks kinda risky to set up but hey worth the risk inshallah  

@@ -1,9 +1,10 @@
 import {Request, Response, NextFunction} from "express";
-/* middleware to check if user is authenticated */
-export const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
-    if (req.session && req.session.isLoggedIn) {
-        next();
-    } else {
-        res.status(401).json({ message: "Unauthorized" });
+
+const protect = async(req: Request, res: Response, next: NextFunction) => { 
+    const {isLoggedIn, userId} = req.session; 
+    if(!isLoggedIn || !userId) {
+        return res.status(401).json({message: "You are not logged in"});
     }
-};
+    next();/* to call the next middleware function(or the controller function) */
+}  
+export default protect;

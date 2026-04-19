@@ -4,6 +4,7 @@ import cors from "cors";
 import connectDb from "./configs/db.js";
 import session from "express-session";
 import MongoStore from "connect-mongo";
+import AuthRouter from "./routes/authRoutes.js";
 
 
 declare module "express-session" {
@@ -17,8 +18,8 @@ await connectDb();
 
 const app = express();
 
-// Middleware
-app.use(cors({
+
+app.use(cors({/*Middleware Control which websites are allowed to talk to your API */
     origin: ['http://localhost:5173', 'http://localhost:3000'], /* we are adding the urls that are allowed to access the server */
     credentials: true /* this allows the server to accept cookies from the client */
 }))
@@ -36,13 +37,15 @@ app.use(session({
     })
 }));
 
-app.use(express.json());
+app.use(express.json());/*Middleware : Parsing : Convert raw request data into usable JSON  */
 
 const port = process.env.PORT || 3000;
 
 app.get('/', (req: Request, res: Response) => {
     res.send('Server is Live!');
 });
+/* adding the new routes after finishing the router implementation */
+app.use("/api/auth", AuthRouter); /* mount the authentication routes */
 
 app.listen(port, () => {
     console.log(`Server is running at http://localhost:${port}`);

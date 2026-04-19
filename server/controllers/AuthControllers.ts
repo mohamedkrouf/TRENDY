@@ -28,9 +28,9 @@ export const registerUser = async (req: Request, res: Response) => {
         req.session.userId = newUser._id;
 
         res.status(201).json({ message: "Account created successfully" , user: {_id: newUser._id, name: newUser.name, email: newUser.email } });
-    } catch (error) {
+    } catch (error : any) {
         console.error("Error registering user:", error);
-        res.status(500).json({ message: "Error registering user", error });
+        res.status(500).json({ message:  `Error registering user: ${error.message}` });
     }
 };
 
@@ -59,9 +59,9 @@ export const loginUser = async (req: Request, res: Response) => {
         res.status(200).json({ message: "Login successful", user: { _id: user._id, name: user.name, email: user.email } });
     
         
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error logging in user:", error);
-        res.status(500).json({ message: "Error logging in user", error });
+        res.status(500).json({ message: `Error logging in user: ${error.message}` });
     }
 }
 
@@ -86,8 +86,8 @@ export const verifyUser = async (req: Request, res: Response) => {
             return res.status(401).json({ message: "Unauthorized" });
         }
         res.status(200).json({ user });
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error verifying user:", error);
-        res.status(500).json({ message: "Error verifying user", error });
+        res.status(500).json({ message: `Error verifying user: ${error.message}`});
     }   
 }

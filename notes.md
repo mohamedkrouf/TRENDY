@@ -98,4 +98,7 @@ in order to manipulate the user data
 -> first create the model
 
 ->4.01 finished creating the thumbnail model now going to create the controller inshallah
-## for model generation u can either use gemini (for now to finish this) or wether qwen (100 image for $3.5) or tiktok new model for image creating (gives some 50 free images, and there is maybe some alibaba student subscription) . for image storage u can use what claude recommended it looks kinda risky to set up but hey worth the risk inshallah  
+## for model generation u can either use gemini (for now to finish this) or wether qwen (100 image for $3.5) or tiktok new model for image creating (gives some 50 free images, and there is maybe some alibaba student subscription) .
+
+-> 4.10 just created the ai.ts in the config folder now after installing (npm install @google/genai)
+-> 4.14 prompt creation (see claude seedrun foldre for better guidance on prompt engineering)

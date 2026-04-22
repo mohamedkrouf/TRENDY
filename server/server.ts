@@ -4,7 +4,10 @@ import cors from "cors";
 import connectDb from "./configs/db.js";
 import session from "express-session";
 import MongoStore from "connect-mongo";
-import AuthRouter from "./routes/authRoutes.js";
+import AuthRouter from "./routes/AuthRoutes.js";
+import Thumbnail from "./models/Thumbnail.js";
+import ThumbnailRouter from "./routes/ThumbnailRoutes.js";
+import UserRouter from "./routes/UserRoutes.js";
 
 
 declare module "express-session" {
@@ -46,6 +49,8 @@ app.get('/', (req: Request, res: Response) => {
 });
 /* adding the new routes after finishing the router implementation */
 app.use("/api/auth", AuthRouter); /* mount the authentication routes */
+app.use('/api/thumbnail',ThumbnailRouter); /* mount the thumbnail routes */
+app.use("/api/user", UserRouter); /* mount the user routes */
 
 app.listen(port, () => {
     console.log(`Server is running at http://localhost:${port}`);

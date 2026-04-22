@@ -2,6 +2,11 @@ import { Request, Response } from "express";
 import Thumbnail from "../models/Thumbnail.js";
 import { GenerateContentConfig, HarmBlockThreshold, HarmCategory } from "@google/genai";
 import ai from "../configs/ai.js";
+import path from "path";
+import fs from "fs";
+import { v2 as cloudinary } from "cloudinary";
+
+
 
 const stylePrompts = {
     'Bold & Graphic': 'eye-catching thumbnail, bold typography, vibrant colors, expressive facial reaction, dramatic lighting, high contrast, click-worthy composition, professional style',
@@ -22,7 +27,7 @@ const colorSchemeDescriptions = {
     pastel: 'soft pastel colors, low saturation, gentle tones, calm and friendly aesthetic',
 }
 /* the above 2 const are taken from assets 'promptsforbackend' */
-export const GenerateThumbnail = async (req: Request, res: Response) => {
+export const generateThumbnail = async (req: Request, res: Response) => {
     try {
         /* get user id from session */
         const {userId} = req.session;
@@ -36,7 +41,7 @@ export const GenerateThumbnail = async (req: Request, res: Response) => {
             text_overlay
         } = req.body; 
         /* save the thumbnail data in db */
-        const newThumbnail = await Thumbnail.create({
+        const thumbnail = await Thumbnail.create({
             userId,
             title,
             prompt_user : user_prompt,
@@ -88,15 +93,54 @@ export const GenerateThumbnail = async (req: Request, res: Response) => {
         }
         const parts = response.candidates[0].content.parts;/* cause it will generate the image part by part */
         let finalBuffer: Buffer | null = null;
-        /* for (const part of parts) {
-            if (part.image) {
-                const imageBuffer = Buffer.from(part.image.data, 'base64');
-                finalBuffer = finalBuffer ? Buffer.concat([finalBuffer, imageBuffer]) : imageBuffer;
+        for (const part of parts) {
+            if (part.inlineDate) {
+                finalBuffer = Buffer.from(part.inlineData.data, 'base64');
             }
         }
-         */
-    } catch (error) {
+        /* we will create filename and filepath */
+        const filename = `final-output-${Date.now()}.png`;
+        const filePath = path.join('images', filename);
+        
+        /* then we upload the image on cloud storage (cloudinary) */
+        
+        /* create the image directory if it doesn't exist */
+        fs.mkdirSync('images', { recursive: true });
+        
+        /* write the final image to the file save it locally in my disk */
+        fs.writeFileSync(filePath, finalBuffer!);
+        
+        /* upload to cloudinary */
+        const uploadResult = await cloudinary.uploader.upload(filePath, {resource_type: 'image'})
+        
+        thumbnail.image_url = uploadResult.url; /* get the url from cloudinary and save it in db */
+        thumbnail.isGenerating = false; /* look for cloud */
+        await thumbnail.save();
+    
+        /* after saving in the db now we send the response */
+        res.json({message: "Thumbnail generated successfully", thumbnail});
+        /* remove image file from disk */
+        fs.unlinkSync(filePath);
+    
+    
+    } catch (error: any) {
         console.error("Error generating thumbnail:", error);
-        res.status(500).json({ error: "Failed to generate thumbnail" });
+        res.status(500).json({ message: error.message });
     }
 }
+
+/* function for deleting the thumbnail */
+export const deleteThumbnail = async (req: Request, res: Response) =>{
+    try {
+        const {id} = req.params;
+        /* then get the user id from session */
+        const {userId} = req.session;
+        /* FIND & DELETE this thumb from db */
+        await Thumbnail.findOneAndDelete({_id: id, userId});   
+        /* in_t findbyidanddelete used */
+        res.json({message: "Thumbnail deleted successfully"});     
+    } catch (error: any) {
+        console.error("Error deleting thumbnail:", error);
+        res.status(500).json({ message: error.message });
+    }
+}   

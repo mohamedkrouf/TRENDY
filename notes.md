@@ -102,3 +102,17 @@ in order to manipulate the user data
 
 -> 4.10 just created the ai.ts in the config folder now after installing (npm install @google/genai)
 -> 4.14 prompt creation (see claude seedrun foldre for better guidance on prompt engineering)
+-> 4.23 talks and sets up cloudinary
+-> 4.27 finished setting up the env variable for cloudinary (and install its package npm install cloudinary)
+
+-> 4.30 finished creating the thumController that will generate the image using gemini & upload the generated image on cloudinary and then save the cloudinary url in mongodb
+
+-> 4.30 now creating the delete thumbnail function in the thumbController
+
+-> 4.33 now we are going to create the routes using those controller functions of course   
+-> 4.35 finished thumb router and going to add it to server.ts
+-> 4.35 we are inshallah going to create the apis to get all thumbnails of a particular user and also gets an individual thumbnail of any particular user (the above were also apis)
+-> 4.36 creating a new controller file for fetching thumbnail generation(s) of a user (UserController.ts)
+-> 4.40 creating routes for the fetching apis (UserRoutes.ts) and then adding them to server.ts (he did not add protect middleware but if you want u can add it )
+
+-> 4.42 testing all the apis using postman i can not proceed until fixing issue (testing hammamine inshallah)

@@ -7,7 +7,7 @@ export const getUserThumbnails = async (req: Request, res: Response) => {
     try {
         const {userId} = req.session; /* get the user id from session */
         const thumbnail = await Thumbnail.find({userId}).sort({createdAt: -1}); /* find all thumbnails of the user and sort them by createdAt in descending order */
-        res.json(thumbnail); /* send the thumbnails as response */
+        res.json({thumbnail}); /* send the thumbnails as response */
         
     } catch (error: any) {
         console.error("Error getting user thumbnails:", error);
@@ -24,7 +24,7 @@ export const getThumbnailById = async (req: Request, res: Response) => {
         if (!thumbnail) {
             return res.status(404).json({ message: "Thumbnail not found" });
         }/* if not exitsting in_t */
-        res.json(thumbnail); /* send the thumbnail as response */
+        res.json({thumbnail}); /* send the thumbnail as response */
     } catch (error: any) {
         console.error("Error getting user thumbnail:", error);
         res.status(500).json({ message: error.message });

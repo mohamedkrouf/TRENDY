@@ -115,4 +115,13 @@ in order to manipulate the user data
 -> 4.36 creating a new controller file for fetching thumbnail generation(s) of a user (UserController.ts)
 -> 4.40 creating routes for the fetching apis (UserRoutes.ts) and then adding them to server.ts (he did not add protect middleware but if you want u can add it )
 
--> 4.42 testing all the apis using postman i can not proceed until fixing issue (testing hammamine inshallah)
+-> 4.42 testing all the apis using postman i can not proceed until fixing issue (testing hammamine inshallah) : alhamdullilah alkarim got the google api key
+
+-> to get the api key go to : google ai studio api key
+
+# paths {
+    http://localhost:3000/api/auth/login 
+    http://localhost:3000/api/user/thumbnails : to get all the user thumbnails
+    http://localhost:3000/api/thumbnail/generate (for the logged in user)
+}
+for now ai studio is not working so should i need to switch to vertex ai (its in the same cloud platform) and inshalla things will be going (alghaniy shob7anah)

@@ -125,3 +125,8 @@ in order to manipulate the user data
     http://localhost:3000/api/thumbnail/generate (for the logged in user)
 }
 for now ai studio is not working so should i need to switch to vertex ai (its in the same cloud platform) and inshalla things will be going (alghaniy shob7anah)
+# alhamdullilah everything works now (most of the problems where from the cloudinary api it needed permissions, alhamdullilah)
+# alhamdulillah
+
+-> 4.52 finished working with server folder 
+-> 4.53 connecting backend with frontend

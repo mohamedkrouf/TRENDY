@@ -32,6 +32,7 @@ export const generateThumbnail = async (req: Request, res: Response) => {
         /* get user id from session */
         const {userId} = req.session;
         /* fetch data from req body to generate thumbnail using ai */
+        
         const {
             title,
             prompt: user_prompt,
@@ -54,7 +55,8 @@ export const generateThumbnail = async (req: Request, res: Response) => {
         });
         /* generate the thumb using ai by adding the above data into the prompt */
         /* using gemini 3 pro model !!! for now */
-        const model = "gemini-3-pro-image-preview";
+        const model = "gemini-2.5-flash-image";
+
         const generationConfig: GenerateContentConfig = {
             maxOutputTokens: 32768,
             temperature: 1,
@@ -84,7 +86,8 @@ export const generateThumbnail = async (req: Request, res: Response) => {
         /* generate the image using the ai model */
         const response: any = await ai.models.generateContent({
             model,
-            contents: [prompt],
+            /* contents: [prompt], */
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
             config: generationConfig
         });
         /* check if the response is valid */
@@ -94,7 +97,7 @@ export const generateThumbnail = async (req: Request, res: Response) => {
         const parts = response.candidates[0].content.parts;/* cause it will generate the image part by part */
         let finalBuffer: Buffer | null = null;
         for (const part of parts) {
-            if (part.inlineDate) {
+            if (part.inlineData) {
                 finalBuffer = Buffer.from(part.inlineData.data, 'base64');
             }
         }

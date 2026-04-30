@@ -9,6 +9,7 @@ import Login from "./components/Login";
 import "./globals.css";
 import LenisScroll from "./components/LenisScroll";
 import { useEffect } from "react";
+import {Toaster} from "react-hot-toast";
 
 export default function App() {
     const pathname = useLocation();
@@ -17,6 +18,7 @@ export default function App() {
     }, [pathname]);
     return (
         <>
+            <Toaster />
             <LenisScroll />
             <Navbar />
             <Routes>

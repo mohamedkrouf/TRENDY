@@ -1,11 +1,15 @@
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import SoftBackdrop from "./SoftBackdrop"
+import { useAuth } from "../context/AuthContext"
+import { useNavigate } from "react-router-dom"
 
 
 const Login = () => {
  
   const [state, setState] = useState("login")
-
+    /* get data from context */
+    const {user, login, signUp} = useAuth()
+    const navigate = useNavigate()
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -19,8 +23,20 @@ const Login = () => {
 
     const handleSubmit = (e:React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-
+        /* code added */
+        if (state === 'login') {
+            login(formData)
+        } else {
+            signUp(formData)
+        }
     }
+
+    /* suppose user is logged in and he comes to this page: he needs to be redirected to the home page */
+    useEffect(() => {
+        if (user) {
+            navigate('/')
+        }
+    }, [user, navigate])
 
   return (
     <>

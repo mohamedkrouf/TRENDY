@@ -130,3 +130,15 @@ for now ai studio is not working so should i need to switch to vertex ai (its in
 
 -> 4.52 finished working with server folder 
 -> 4.53 connecting backend with frontend
+adding new packages : axios(to make api calls)(npm install axios react-hot-toast(to display the toast notifications))
+
+-> 4.54 creating .env in client to store the env variables for the api calls THEN create the configs folder in src
+-> 4.56 created api.ts to be able to make api calls through axios
+-> 4.57 create the context folder to manage global states and functions and basically tie frontend with backend
+-> 5.13 after finishing the authcontext we will go to main.tsx and add the authprovider
+-> 5.14 import the toaster in app.jsx to display the notifications
+-> 5.15 now integrating the sign up functionality in the nav bar
+
+-> 5.17 hes modifying the navbar the my generations button displayed only when the user is logged in but i want to keep it (as see generations) when for the non logged in user some dummy thumbnails will be displayed so i might have to create another page or just modify the useEffect function based on the isLogged in state (creating a page is more safe ; my thoughts for now) (push about down (make them 5 buttons) and replace it with the See Generations) 
+
+-> 5.24 finished the navbar now we are going to add the functionality to the sign up and login form (modifications happens in login component)

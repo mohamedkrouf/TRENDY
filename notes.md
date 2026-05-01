@@ -142,3 +142,6 @@ adding new packages : axios(to make api calls)(npm install axios react-hot-toast
 -> 5.17 hes modifying the navbar the my generations button displayed only when the user is logged in but i want to keep it (as see generations) when for the non logged in user some dummy thumbnails will be displayed so i might have to create another page or just modify the useEffect function based on the isLogged in state (creating a page is more safe ; my thoughts for now) (push about down (make them 5 buttons) and replace it with the See Generations) 
 
 -> 5.24 finished the navbar now we are going to add the functionality to the sign up and login form (modifications happens in login component)
+-> 5.29 now we are going to add the functionality to the generate page so it will be working inshallah (go to the generate page)
+-> 5.38 the generate page is being modified especially the generate func where we commented some of the dummy data fetching, remeber that inshallah you ll be using it 
+-> 5.41 finished the generate.tsx now going to test it live in the web page

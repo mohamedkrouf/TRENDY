@@ -1,16 +1,24 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import { useLocation, useNavigate, useParams } from "react-router-dom"
 import { colorSchemes, dummyThumbnails, type AspectRatio, type IThumbnail, type ThumbnailStyle } from "../assets/assets"
 import SoftBackdrop from "../components/SoftBackdrop"
-import { button } from "motion/react-client"
 import AspectRatioSelector from "../components/AspectRatioSelector"
 import StyleSelector from "../components/StyleSelector"
 import ColorSchemeSelector from "../components/ColorSchemeSelector"
 import PreviewPanel from "../components/PreviewPanel"
+import { useAuth } from "../context/AuthContext"
+import {toast} from "react-hot-toast"
+import api from "../configs/api"
 
 
 const Generate = () => {
+  
   const {id} = useParams()
+  const {pathname} = useLocation()
+  const navigate = useNavigate()
+  const {isLoggedIn} = useAuth()
+
+
   const [title, setTitle] = useState('')
   const [loading, setLoading] = useState(false)
   const [additionalDetails, setAdditionalDetails] = useState('')
@@ -24,13 +32,36 @@ const Generate = () => {
   
   /* the generation function */
   const  handleGenerate = async () => {
-    if (!title) return;
+    if (!isLoggedIn) {
+      navigate('/login')
+      return /* in the y-tu toast notifi is being used without using navigate */
+    }
+    /* if the user is logged in  */
+    if(!title.trim()) return toast.error('Please enter a title or topic for your thumbnail.')
+      setLoading(true)
     
-  }
+    /* here we will send the data to the backend and get the generated thumbnail and then we will set the thumbnail state to the generated thumbnail */
+    /* first we define the api payload */
+    const api_payload = {
+      title,
+      prompt: additionalDetails,
+      style,
+      aspect_ratio: aspectRatio,
+      color_scheme: colorSchemeId,
+      text_overlay: true, 
+    }  
+    /* make the api call */
+    const {data} = await api.post('/api/thumbnail/generate', api_payload)
+    if(data.thumbnail){
+      navigate(`/generate/`+ data.thumbnail._id)/* navigate to the generated thumbnail page */
+      /* insert the thumbnail id into the url */
+      toast.success(data.message)
+    }
+  
+  } 
   
   const fetchThumbnail = async () => {
-    if(id){
-      /* basically will load the info about the opened thumbnail and set the components to the opened thumbnail data */
+    /* if(id){
       const thumbnail : any = dummyThumbnails.find((thumb) => thumb._id === id)
       setThumbnail(thumbnail)
       setAdditionalDetails(thumbnail.user_prompt)
@@ -39,15 +70,43 @@ const Generate = () => {
       setAspectRatio(thumbnail.aspect_ratio)
       setStyle(thumbnail.style)
       setLoading(false)
+    } */
+    /* keep this for future functionalities (see Generations in the landing page inshallah) */
+    try {
+      const {data} = await api.get(`/api/user/thumbnail/${id}`)
+      setThumbnail(data?.thumbnail as IThumbnail)
+      setLoading(!data?.thumbnail?.image_url)/* if we have the thumbnail but it does not have the image url that means the thumbnail is still being generated so we set loading to true */
+      setAdditionalDetails(data?.thumbnail?.user_prompt)
+      setTitle(data?.thumbnail?.title)
+      setColorSchemeId(data?.thumbnail?.color_scheme)
+      setAspectRatio(data?.thumbnail?.aspect_ratio)
+      setStyle(data?.thumbnail?.style)
+    } catch (error: any) {
+      console.error(error)
+      toast.error(error?.response?.data?.message || error.message)
     }
   }
   /* the fetch Thumbnail function will be executed whenever we have an id of thumbnail */
   useEffect(()=>{
-    if(id){
+    if(isLoggedIn && id){
       fetchThumbnail()
     }
-  },[id])
-  
+    if(id && loading && isLoggedIn){
+      const interval = setInterval(()=>{
+        fetchThumbnail()
+      }, 5000)/* we will fetch the thumbnail every 5 seconds until we get the image url */
+      return () => clearInterval(interval)/* clear the interval when the component unmounts or when the id changes */
+    }
+  },[id, loading, isLoggedIn]) /* so the the thumb could be generated after 5 sec we make sure as long as loading true we keep seeing if it got generated or not */
+
+  /* going to add another useEffect */
+  useEffect(() => {
+    if(!id && thumbnail) {
+      setThumbnail(null)
+    }
+
+  },[pathname])/* this useEffect will be executed whenever the pathname changes (when we navigate to a different thumbnail) so we will reset the states to the default values */
+
   return (
     <>
     <SoftBackdrop/>
@@ -74,7 +133,7 @@ const Generate = () => {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     maxLength={100}
-                    className="w-full px-4 py-3 rounded-lg bg-white/8 border border-white/12 bg-black/20 text-zinc-100 placeholder:text-zinc-
+                    className="w-full px-4 py-3 rounded-lg bg-white/8 border border-white/12  text-zinc-100 placeholder:text-zinc-
                     400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
                     placeholder="E.g., The Future of AI in Healthcare"
                   />
@@ -121,7 +180,7 @@ const Generate = () => {
           {/* right panel */}
             <div>
                 <div className="p-6 rounded-2xl bg-white/8 border border-white/10 shadow-xl">
-                  <h2>Preview</h2>
+                  <h2 className="text-lg font-semibold text-zinc-100 mb-4">Preview</h2>
                   <PreviewPanel thumbnail={thumbnail} isLoading={loading} aspectRatio={aspectRatio} />  
                 </div>
             </div> 
@@ -132,6 +191,7 @@ const Generate = () => {
     </div>
     </>
   )
+
 
 }
 export default Generate

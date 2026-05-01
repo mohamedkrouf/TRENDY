@@ -34,7 +34,7 @@ return (
                             Your thumbnail is being generated...
                         </p>
                         <p className="mt-1 text-xs text-zinc-400">
-                            This may take up to a minute.
+                            This may take 10-20 seconds.
                         </p>
                     </div>
                 </div>

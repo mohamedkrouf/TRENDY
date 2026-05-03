@@ -11,14 +11,15 @@ const PreviewPanel = ({thumbnail, isLoading, aspectRatio} : {thumbnail: IThumbna
     /* creating a function to donwload the image */
     const onDownload = () => {
         if (!thumbnail?.image_url) return; 
-        window.open(thumbnail.image_url, '_blank');/* open the image in a new tab */
+        /* window.open(thumbnail.image_url, '_blank'); *//* open the image in a new tab */
         const link = document.createElement('a');
         /* the bottom code is for try purposes it doesnt exists in the tutorial */
-        link.href = thumbnail.image_url;
-        link.download = thumbnail.title || 'thumbnail';
+        link.href = thumbnail?.image_url?.replace('/upload/', '/upload/fl_attachment/'); /* this is a trick to force download in cloudinary */
+
+        link.download = thumbnail?.title || 'thumbnail';
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
+        link.remove();
         
     };
 
@@ -46,7 +47,7 @@ return (
                     <img src={thumbnail?.image_url} alt={thumbnail.title} 
                     className="h-full w-full object-cover "/>
                     {/* we want the button to be displayed only when we hover over the image */}
-                    <div className="absolute inset-0 flex items-end justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 flex items-end justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button onClick={onDownload} type="button" className="mb-6 flex items-center gap-2 rounded-md px-5 py-2.5 text-xs font-medium
                          transition bg-white/40 ring-2 ring-white/40 backdrop-blur hover:scale-105 active:scale-95">
                             <DownloadIcon className="size-4" />

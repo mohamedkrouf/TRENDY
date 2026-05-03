@@ -3,6 +3,9 @@ import SoftBackdrop from "../components/SoftBackdrop"
 import { dummyThumbnails, type IThumbnail } from "../assets/assets"
 import { Link, useNavigate } from "react-router-dom"
 import { ArrowUpRight, DownloadIcon, TrashIcon } from "lucide-react"
+import { useAuth } from "../context/AuthContext"
+import api from "../configs/api"
+import toast from "react-hot-toast"
 
 const MyGeneration = () => {
   /* we need a loading state if the tumb are availabe & !loading -> displayed else display generating ... or no thumb generated yet */
@@ -14,13 +17,25 @@ const MyGeneration = () => {
     '1:1': 'aspect-square',
     '9:16': 'aspect-[9/16]'
   }
-
+  
+  const {isLoggedIn} = useAuth()
   const navigate = useNavigate()
 
   /* a func to fetch thumbnail (from dummydate for the moment) */
   const fetchThumbnails = async () => {
-    setThumbnails(dummyThumbnails as unknown as IThumbnail[])
-    setLoading(false)
+   /*  setThumbnails(dummyThumbnails as unknown as IThumbnail[])
+    setLoading(false) */
+    try {
+      setLoading(true)
+      const {data} = await api.get('/api/user/thumbnails')
+      console.log(data)
+      setThumbnails(data.thumbnail || [])/* if we have thumbnails we set them else we set an empty array */
+    } catch (error: any) {
+      console.error('Error fetching thumbnails:', error)
+      toast.error(error?.response?.data?.message || error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleDownload = (image_url: string) => {
@@ -29,26 +44,40 @@ const MyGeneration = () => {
       /* window.open(image_url, '_blank'); *//* open the image in a new tab */
       /*  */
       const link = document.createElement('a');
-      link.href = image_url;
+      link.href = image_url.replace('/upload/', '/upload/fl_attachment/'); /* this is a trick to force download in cloudinary */
       link.download = `thumbnail-${Date.now()}.png`;
       
-      document.body.appendChild(link);
+      document.body.appendChild(link); 
       link.click();
-      document.body.removeChild(link);
-    } catch (error) {
+      link.remove();
+    } catch (error: any) {
       console.error('Download failed:', error);
-      alert('Failed to download thumbnail. Please try again.');
+      toast.error(error?.response?.data?.message || error.message)
     }
+    /* this is kinda diff from the y__t */
   }
 
   const handleDelete = async (id: string) => {
-      console.log(id)
+    try {
+      /* add confirmation dialog */
+      const confirm = window.confirm('Are you sure you want to delete this thumbnail?')
+      if (!confirm) return; /* if the user cancels the deletion we return early */
+      const { data } = await api.delete(`/api/thumbnail/delete/${id}`)
+      toast.success(data.message)
+      /* after deleting we need to update the displayed thumbnails, we can do that by filtering out the deleted thumbnail from the state */
+      setThumbnails(thumbnails.filter((t) => t._id !== id))
+    } catch (error: any) {
+      console.error('Error deleting thumbnails:', error)
+      toast.error(error?.response?.data?.message || error.message)
+    }
   }
 
 
   useEffect(()=>{
-    fetchThumbnails()
-  },[])
+    if(isLoggedIn){
+      fetchThumbnails()
+    }
+  },[isLoggedIn])/* we will fetch the thumbnails whenever the user log in status changes */
   return (
     <>
       <SoftBackdrop/>

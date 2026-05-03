@@ -84,8 +84,8 @@ export const AuthProvider = ({ children }:{children: React.ReactNode}) => {
                 setUser(data.user as IUser);
                 setIsLoggedIn(true);
             }
-        } catch (error) { 
-            console.error("Error during logout:", error);
+        } catch (error: any) { 
+            console.error(error.message);
         }
     }
     /* executed by useEffect of course */

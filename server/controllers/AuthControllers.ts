@@ -81,6 +81,11 @@ export const logoutUser = (req: Request, res: Response) => {
 export const verifyUser = async (req: Request, res: Response) => {
     try {
         const { userId } = req.session;
+        /* added by me for the new start generating for free authentification problem see claude */
+         if (!userId) {
+            return res.status(401).json({ message: "Unauthorized" });
+        }
+        /* ends here */
         const user = await User.findById(userId).select("-password");/* -password to exclude it from the returned data */
         if (!user) {
             return res.status(401).json({ message: "Unauthorized" });

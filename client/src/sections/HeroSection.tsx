@@ -3,6 +3,7 @@ import { CheckIcon, ChevronRightIcon, VideoIcon } from "lucide-react";
 import TiltedImage from "../components/TiltImage";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function HeroSection() {
     const navigate = useNavigate()
@@ -11,11 +12,21 @@ export default function HeroSection() {
         "Easy Generation",
         "industry-like Quality",
     ];
+    /* code added by me to add some logic to routing */
+    const { user } = useAuth(); // get current user
 
+    const handleStartGenerating = () => {
+        if (user) {
+            navigate('/generate'); // already logged in → go generate
+        } else {
+            navigate('/login'); // not logged in → go login
+        }
+    };
+    /* ends here alhamdullilah it works  */
     return (
         <div className="relative flex flex-col items-center justify-center px-4 md:px-16 lg:px-24 xl:px-32">
             <div className="absolute top-30 -z-10 left-1/4 size-72 bg-pink-600 blur-[300px]"></div>
-            <motion.a href="/login" className="group flex items-center gap-2 rounded-full p-1 pr-3 mt-44 text-pink-100 bg-pink-200/15"
+            <motion.a  onClick={handleStartGenerating} className="cursor-pointer group flex items-center gap-2 rounded-full p-1 pr-3 mt-44 text-pink-100 bg-pink-200/15"
                 initial={{ y: -20, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}

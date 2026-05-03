@@ -145,3 +145,11 @@ adding new packages : axios(to make api calls)(npm install axios react-hot-toast
 -> 5.29 now we are going to add the functionality to the generate page so it will be working inshallah (go to the generate page)
 -> 5.38 the generate page is being modified especially the generate func where we commented some of the dummy data fetching, remeber that inshallah you ll be using it 
 -> 5.41 finished the generate.tsx now going to test it live in the web page
+## for the stills login problem i just added some code into the authcontroller and the authcontext and kinda mask it in the hero section buy putting navigate instead of href so give it a consideration if you have time inshallah
+
+-> 5.46 now in mygenerations finishing setting up the functions and removing the dummydata (u may need it later inshallah)
+## im going to modify the herosection ishallah so when the user is logged in and click on start generating for free he should go to generate instead of login
+
+-> added timestamps to the thumbnail schema
+## when i open a thumb page and go back to generate i get the title already setted 
+## like when i donaodd the image i get this title how to change it  give it to claude (for final output)

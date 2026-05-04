@@ -165,7 +165,7 @@ export const dummyThumbnails = [
         __v: 0,
     },
 ];
-
+/* <img src="https://i.pinimg.com/1200x/ae/7a/44/ae7a44ba1c3e6732ba4ba4998cb9ac0a.jpg" class="rounded-full h-9 w-9" /> */
 export const yt_html = `
     <!DOCTYPE html>
     <html lang="en">
@@ -207,7 +207,9 @@ export const yt_html = `
                 <div class="flex items-center gap-4">
                     <button class="flex items-center gap-1 px-3 py-1 border border-ytBorder rounded-full"><i data-lucide="plus"></i> Create</button>
                     <i data-lucide="bell"></i>
-                    <img src="https://i.pinimg.com/1200x/ae/7a/44/ae7a44ba1c3e6732ba4ba4998cb9ac0a.jpg" class="size-8 rounded-full" />
+                    <div class="cursor-pointer rounded-full h-9 w-9 bg-pink-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                        %%USER_INITIAL%%
+                    </div>
                 </div>
             </header>
 
@@ -285,12 +287,18 @@ export const yt_html = `
                         </article>
 
                         <article>
-                            <img src="%%THUMBNAIL_URL%%" class="rounded-xl aspect-video object-top" />
+                        <a href="https://www.youtube.com/watch?v=kh4y_AyX_1M" target="_blank">
+                            <img src="%%THUMBNAIL_URL%%" class="cursor-pointer rounded-xl aspect-video object-top" />
+                        </a>
                             <div class="flex gap-3 mt-3">
-                                <img src="https://i.pinimg.com/1200x/ae/7a/44/ae7a44ba1c3e6732ba4ba4998cb9ac0a.jpg" class="rounded-full h-9 w-9" />
+                            <a target="_blank" href="https://www.youtube.com/@MOHAMEDKROUF0?sub_confirmation=1">
+                                <div class="cursor-pointer rounded-full h-9 w-9 bg-pink-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                                    %%USER_INITIAL%%
+                                </div>
+                            </a>
                                 <div>
                                     <h3 class="font-semibold line-clamp-2">%%TITLE%%</h3>
-                                    <p class="text-sm text-gray-400">Mohamed Krouf</p>
+                                    <p class="text-sm text-gray-400">%%CHANNEL_NAME%%</p>
                                     <p class="text-sm text-gray-400">2.3M views • 12 days ago</p>
                                 </div>
                             </div>

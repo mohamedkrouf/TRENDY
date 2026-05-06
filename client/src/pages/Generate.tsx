@@ -9,6 +9,7 @@ import PreviewPanel from "../components/PreviewPanel"
 import { useAuth } from "../context/AuthContext"
 import {toast} from "react-hot-toast"
 import api from "../configs/api"
+import PhotoUpload from "../components/PhotoUpload"
 
 
 const Generate = () => {
@@ -29,7 +30,31 @@ const Generate = () => {
   const [style, setStyle] = useState<ThumbnailStyle>('Bold & Graphic')
 
   const [styleDropdownOpen, setStyleDropdownOpen] = useState(false)/* the state of the dropdown menu */
+
+
+  /* states and handler function for user photo upload */
+  const [userPhoto, setUserPhoto] = useState<string | null>(null)
+  const [userPhotoMime, setUserPhotoMime] = useState<string>('image/jpeg') /* to tell gemini what type of image it is */
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null) /* to display the preview of the uploaded photo */
   
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (file.size > 5 * 1024 * 1024) { // 5MB limit
+      toast.error('Photo must be under 5MB')
+      return
+  }
+    setUserPhotoMime(file.type)
+    const reader = new FileReader()
+    reader.onloadend = () => {
+        const result = reader.result as string
+        setPhotoPreview(result) // for UI preview
+        setUserPhoto(result.split(',')[1]) // base64 only, strip prefix
+    }
+    reader.readAsDataURL(file)
+  }
+
+
   /* the generation function */
   const  handleGenerate = async () => {
     if (!isLoggedIn) {
@@ -49,6 +74,8 @@ const Generate = () => {
       aspect_ratio: aspectRatio,
       color_scheme: colorSchemeId,
       text_overlay: true, 
+      user_photo: userPhoto,         
+      user_photo_mime: userPhotoMime 
     }  
     /* make the api call */
     const {data} = await api.post('/api/thumbnail/generate', api_payload)
@@ -151,7 +178,8 @@ const Generate = () => {
                 <StyleSelector value={style} onChange={setStyle} isOpen={styleDropdownOpen} setIsOpen={setStyleDropdownOpen} />
                 {/* color scheme selector */}
                 <ColorSchemeSelector value={colorSchemeId} onChange={setColorSchemeId} />
-
+                {/* photo upload */}
+                <PhotoUpload photoPreview={photoPreview} onUpload={handlePhotoUpload} onRemove={() => { setUserPhoto(null); setPhotoPreview(null) }}/>
                 
                 {/* details */}
                 <div className="space-y-2">

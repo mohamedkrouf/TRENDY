@@ -40,7 +40,9 @@ app.use(session({
     })
 }));
 
-app.use(express.json());/*Middleware : Parsing : Convert raw request data into usable JSON  */
+/* app.use(express.json()); *//*Middleware : Parsing : Convert raw request data into usable JSON  */
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 const port = process.env.PORT || 3000;
 

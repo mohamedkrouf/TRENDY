@@ -31,6 +31,8 @@ export const generateThumbnail = async (req: Request, res: Response) => {
     try {
         /* get user id from session */
         const {userId} = req.session;
+        /* get the user uploaded photo if available */
+        const { user_photo, user_photo_mime } = req.body;
         /* fetch data from req body to generate thumbnail using ai */
         
         const {
@@ -61,7 +63,7 @@ export const generateThumbnail = async (req: Request, res: Response) => {
             maxOutputTokens: 32768,
             temperature: 1,
             topP: 0.95,
-            responseModalities: ["IMAGE"],
+            responseModalities: /* ["IMAGE"], */user_photo ? ["IMAGE", "TEXT"] : ["IMAGE"],
             imageConfig: {
                 aspectRatio: aspect_ratio || '16:9',
                 imageSize: '1K'
@@ -82,12 +84,31 @@ export const generateThumbnail = async (req: Request, res: Response) => {
             prompt += ` Here are some additional details to consider: ${user_prompt}`;
         }
         prompt += ` The thumbnail should be ${aspect_ratio}, visually stunning, and designed to maximize click-through rate.
-        Make it bold, professional, and impossible to ignore. `       
+        Make it bold, professional, and impossible to ignore. ` 
+        
+        /* some logic for the image upload */
+        const contentParts: any[] = [];
+
+        // if user uploaded a photo include it first
+        if (user_photo) {
+            contentParts.push({
+                inlineData: {
+                    mimeType: user_photo_mime || 'image/jpeg',
+                    data: user_photo, // already base64
+                }
+            });
+            // update prompt to reference the photo
+            prompt += ` also Incorporate the person from the provided photo naturally into the thumbnail composition.`;
+        }
+
+        // always include the text prompt
+        contentParts.push({ text: prompt });
+
         /* generate the image using the ai model */
         const response: any = await ai.models.generateContent({
             model,
             /* contents: [prompt], */
-            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            contents: [{ role: 'user', /* parts: [{ text: prompt }] */parts: contentParts  }],
             config: generationConfig
         });
         /* check if the response is valid */

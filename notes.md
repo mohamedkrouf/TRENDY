@@ -154,3 +154,5 @@ adding new packages : axios(to make api calls)(npm install axios react-hot-toast
 ## when i open a thumb page and go back to generate i get the title already setted 
 ## like when i donaodd the image i get this title how to change it  give it to claude (for final output)
 
+# now first of all adding the user photo 
+

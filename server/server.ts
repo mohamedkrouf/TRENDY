@@ -23,7 +23,7 @@ const app = express();
 
 
 app.use(cors({/*Middleware Control which websites are allowed to talk to your API */
-    origin: ['http://localhost:5173', 'http://localhost:3000'], /* we are adding the urls that are allowed to access the server */
+    origin: ['http://localhost:5173', 'http://localhost:3000','https://trendy-red.vercel.app'], /* we are adding the urls that are allowed to access the server */
     credentials: true /* this allows the server to accept cookies from the client */
 }))
 /* we will add another middleware */

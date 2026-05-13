@@ -56,6 +56,48 @@ export interface IUser {
     createdAt?: Date;
     updatedAt?: Date;
 }
+export interface CreatorStyle {
+    id: string;
+    name: string;
+    content: string;
+}
+export const creatorStyles = [
+  {
+    id: "mrbeast",
+    name: "MrBeast",
+    content: "Industrial hype aesthetic featuring extreme 3D scene-based storytelling. High-intensity facial masking, 40% Gaussian blur on background, high-saturation color grading (Vibrant Yellow/Red), large white Anton-style text with 15px black stroke, and scale-comparison visual elements."
+  },
+  {
+    id: "mkbhd",
+    name: "MKBHD",
+    content: "Premium minimalist tech aesthetic. Inky #000000 matte backgrounds with sharp rim-lighting on subjects. Macro product focus with 8K texture clarity, geometric sans-serif typography in sentence case, and intentional negative space to emphasize luxury hardware."
+  },
+  {
+    id: "pewdiepie",
+    name: "PewDiePie",
+    content: "Authentic lo-fi vlogger aesthetic. Subject-centric composition with face occupying 70% of frame height. High-energy direct eye contact, grain/noise overlays for a 'raw' feel, and stylized jagged or handwritten typography with high-contrast red/cyan accents."
+  },
+  {
+    id: "veritasium",
+    name: "Veritasium",
+    content: "Cinematic documentary-style photography. Curiosity-gap focus using a 'single object on plain background' hook. Muted natural color palette (Earthy/Deep Blue), subtle color grading, and provocative question-based text layered behind the subject for a 3D depth effect."
+  },
+  {
+    id: "joerogan",
+    name: "Joe Rogan",
+    content: "Minimalist podcast void aesthetic. Subjects (heads) layered over large, bold Impact/Anton typography to create depth. High-contrast chiaroscuro lighting on facial features, dark matte backgrounds, and warm rim-lighting to simulate a professional studio environment."
+  },
+  {
+    id: "beinsport",
+    name: "beIN SPORTS",
+    content: "Hero-player action dynamism. Action-shot focus with stadium bokeh (background blur) and motion-blur trails. Vibrant broadcast-grade colors, professional scoreboard overlays in the upper third, and high-energy stadium lighting with brand-specific purple/white color accents."
+  },
+  {
+    id: "ufc",
+    name: "UFC",
+    content: "Gritty fight-night poster aesthetic. Dramatic high-contrast shadows, industrial textures, and intense fighter 'face-off' compositions. Bold vertical typography stacks, championship gold and blood-red color grading, and sharp focus on sweat/movement details."
+  }
+];
 
 export const dummyThumbnails = [
     {

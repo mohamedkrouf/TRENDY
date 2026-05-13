@@ -10,6 +10,7 @@ import { useAuth } from "../context/AuthContext"
 import {toast} from "react-hot-toast"
 import api from "../configs/api"
 import PhotoUpload from "../components/PhotoUpload"
+import CreatorStyleSelector from "../components/CreatorStyleSelector"
 
 
 const Generate = () => {
@@ -30,6 +31,9 @@ const Generate = () => {
   const [style, setStyle] = useState<ThumbnailStyle>('Bold & Graphic')
 
   const [styleDropdownOpen, setStyleDropdownOpen] = useState(false)/* the state of the dropdown menu */
+ 
+  const [creatorStyleId, setCreatorStyleId] = useState<string | null>(null)
+  const [creatorStyleContent, setCreatorStyleContent] = useState<string | null>(null)
 
 
   /* states and handler function for user photo upload */
@@ -75,7 +79,8 @@ const Generate = () => {
       color_scheme: colorSchemeId,
       text_overlay: true, 
       user_photo: userPhoto,         
-      user_photo_mime: userPhotoMime 
+      user_photo_mime: userPhotoMime ,
+      creator_style: creatorStyleContent
     }  
     /* make the api call */
     const {data} = await api.post('/api/thumbnail/generate', api_payload)
@@ -145,7 +150,7 @@ const Generate = () => {
               <div className="p-6 rounded-2xl bg-white/8 border border-white/12 shadow-xl space-y-6">
               {/* group title and description */}
               <div>
-                <h2 className="text-xl font-bold text-zinc-100 mb-1 s">Create Your Thumbnail</h2>
+                <h2 className="text-xl font-bold text-zinc-100 mb-1">Create Your Thumbnail</h2>
                 <p className="text-sm text-zinc-400">Describe your vision and let AI bring it to life</p>
               </div>
 
@@ -160,8 +165,8 @@ const Generate = () => {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     maxLength={100}
-                    className="w-full px-4 py-3 rounded-lg bg-white/8 border border-white/12  text-zinc-100 placeholder:text-zinc-
-                    400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                    className="w-full px-4 py-3 rounded-lg bg-white/8 border border-white/12  text-zinc-100 placeholder:text-zinc-400
+                     focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
                     placeholder="E.g., The Future of AI in Healthcare"
                   />
                   
@@ -179,8 +184,13 @@ const Generate = () => {
                 {/* color scheme selector */}
                 <ColorSchemeSelector value={colorSchemeId} onChange={setColorSchemeId} />
                 {/* photo upload */}
-                <PhotoUpload photoPreview={photoPreview} onUpload={handlePhotoUpload} onRemove={() => { setUserPhoto(null); setPhotoPreview(null) }}/>
-                
+                {!(id) && (
+                  <PhotoUpload photoPreview={photoPreview} onUpload={handlePhotoUpload} onRemove={() => { setUserPhoto(null); setPhotoPreview(null) }}/>
+                )}
+                {/* creator style selector */}
+                {!id && (
+                  <CreatorStyleSelector value={creatorStyleId} onChange={(id, content) => {setCreatorStyleId(id); setCreatorStyleContent(content)}} />
+                )}
                 {/* details */}
                 <div className="space-y-2">
                   <label className="block text-sm font-medium">

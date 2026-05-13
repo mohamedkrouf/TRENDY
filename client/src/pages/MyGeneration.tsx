@@ -108,7 +108,7 @@ const MyGeneration = () => {
 
         {/* Thumbnail Grid */}
         {!loading && thumbnails.length > 0 && (
-          <div className="columns-1 sm:columns-2 lg:columns-3 2xl:columns-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-8 items-start">
             {thumbnails.map((thumb:IThumbnail)=>{
               const aspectClass = aspectRatioClassMap[thumb.aspect_ratio || '16:9'] 
               return (

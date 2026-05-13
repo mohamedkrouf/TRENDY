@@ -1,4 +1,4 @@
-import { MenuIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Link, useNavigate } from "react-router-dom";
@@ -23,7 +23,24 @@ export default function Navbar() {
 
                 <div className="hidden md:flex items-center gap-8 transition duration-500">
                     <Link to="/" className="hover:text-pink-300 transition">Home</Link>
-                    <Link to="/generate" className="hover:text-pink-300 transition">Generate</Link>
+                    {/*< Link to="/generate" className="hover:text-pink-300 transition">Generate</Link> */}
+                    {/* generate + recreate */}
+                <div className="relative group">
+                    <button className="flex items-center gap-1 hover:text-pink-300 transition">
+                        Generate <ChevronDownIcon className="size-4" />
+                    </button>
+                    <div className="absolute hidden group-hover:block top-full left-0 pt-2 z-50">
+                        <div className="bg-zinc-900 border border-white/10 rounded-xl shadow-xl overflow-hidden min-w-44">
+                            <Link to="/generate" className="block px-3 py-1.5 text-sm hover:bg-white/5 transition">
+                                Generate Thumbnail
+                            </Link>
+                            <Link to="/recreate" className="block px-3 py-1.5 text-sm hover:bg-white/5 transition">
+                                Recreate Thumbnail
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
                     {/* should be visible to logged in user only */}
                     {isLoggedIn ? (
                         <Link to="/my-generations" className="hover:text-pink-300 transition">My Generations</Link>

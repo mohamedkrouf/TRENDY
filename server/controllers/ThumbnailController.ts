@@ -32,7 +32,7 @@ export const generateThumbnail = async (req: Request, res: Response) => {
         /* get user id from session */
         const {userId} = req.session;
         /* get the user uploaded photo if available */
-        const { user_photo, user_photo_mime } = req.body;
+        const { user_photo, user_photo_mime, creator_style } = req.body;
         /* fetch data from req body to generate thumbnail using ai */
         
         const {
@@ -86,6 +86,9 @@ export const generateThumbnail = async (req: Request, res: Response) => {
         prompt += ` The thumbnail should be ${aspect_ratio}, visually stunning, and designed to maximize click-through rate.
         Make it bold, professional, and impossible to ignore. ` 
         
+        if (creator_style) {
+            prompt += ` Additionally, follow this creator's visual style guide precisely: ${creator_style}`;
+        }
         /* some logic for the image upload */
         const contentParts: any[] = [];
 
@@ -168,3 +171,135 @@ export const deleteThumbnail = async (req: Request, res: Response) =>{
         res.status(500).json({ message: error.message });
     }
 }   
+
+/* claude generated code for recreating a thumbnail */
+/* utility: fetch external image URL and convert to base64 */
+const urlToBase64 = async (imageUrl: string): Promise<{ data: string; mimeType: string }> => {
+    const validUrl = new URL(imageUrl); // throws if invalid — basic SSRF protection
+    const allowedProtocols = ['https:', 'http:'];
+    if (!allowedProtocols.includes(validUrl.protocol)) {
+        throw new Error('Invalid URL protocol');
+    }
+    const response = await fetch(imageUrl);
+    if (!response.ok) throw new Error('Failed to fetch image from URL');
+    const mimeType = response.headers.get('content-type') || 'image/jpeg';
+    const buffer = await response.arrayBuffer();
+    return { data: Buffer.from(buffer).toString('base64'), mimeType };
+};
+
+/* recreate thumbnail controller */
+export const recreateThumbnail = async (req: Request, res: Response) => {
+    try {
+        const { userId } = req.session;
+        const {
+            edit_instruction,
+            aspect_ratio = '16:9',
+            style = 'Bold & Graphic',
+            color_scheme,
+            image_base64,
+            image_mime,
+            image_url,
+        } = req.body;
+
+        if (!edit_instruction?.trim()) {
+            return res.status(400).json({ message: 'Please describe what you want to change.' });
+        }
+
+        /* resolve image data from either upload or URL */
+        let imageData: string;
+        let imageMime: string;
+
+        if (image_url) {
+            const result = await urlToBase64(image_url);
+            imageData = result.data;
+            imageMime = result.mimeType;
+        } else if (image_base64) {
+            imageData = image_base64;
+            imageMime = image_mime || 'image/jpeg';
+        } else {
+            return res.status(400).json({ message: 'Please provide an image.' });
+        }
+
+        /* persist initial record */
+        const thumbnail = await Thumbnail.create({
+            userId,
+            title: edit_instruction.slice(0, 60), // use instruction as title
+            style,           // ← dynamic now
+            color_scheme,    // ← dynamic now
+            aspect_ratio,
+            user_prompt: edit_instruction,
+            prompt_user :edit_instruction,
+            isGenerating: true,
+
+        });
+
+        const generationConfig: GenerateContentConfig = {
+            maxOutputTokens: 32768,
+            temperature: 1,
+            topP: 0.95,
+            responseModalities: ["IMAGE", "TEXT"],
+            imageConfig: { aspectRatio: aspect_ratio },
+            safetySettings: [
+                { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.OFF },
+                { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.OFF },
+                { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.OFF },
+                { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.OFF },
+            ]
+        };
+        /* constructing the prompt */
+        // update the prompt text passed to Gemini
+        let recreatePrompt = `Edit this thumbnail : ${edit_instruction} following this style: ${stylePrompts[style as keyof typeof stylePrompts]}` ;
+        if (color_scheme) {
+            recreatePrompt += ` Use a ${colorSchemeDescriptions[color_scheme as keyof typeof colorSchemeDescriptions]} color scheme.`;
+        }
+        
+        recreatePrompt += ` The thumbnail should be ${aspect_ratio}, visually stunning, and designed to maximize click-through rate.
+        Make it bold, professional, and impossible to ignore. ` 
+        recreatePrompt += ` Keep the overall composition but apply the requested changes. Make it visually stunning and YouTube-optimized.`;
+
+
+        const response: any = await ai.models.generateContent({
+            model: "gemini-2.5-flash-image",
+            contents: [{
+                role: 'user',
+                parts: [
+                    { inlineData: { mimeType: imageMime, data: imageData } },
+                    { text: recreatePrompt }
+                ]
+            }],
+            config: generationConfig,
+        });
+
+        if (!response?.candidates?.[0]?.content?.parts) {
+            throw new Error('Unexpected response from AI model');
+        }
+
+        const parts = response.candidates[0].content.parts;
+        let finalBuffer: Buffer | null = null;
+        for (const part of parts) {
+            if (part.inlineData) {
+                finalBuffer = Buffer.from(part.inlineData.data, 'base64');
+            }
+        }
+
+        if (!finalBuffer) throw new Error('No image returned from AI model');
+
+        const filename = `recreated-${Date.now()}.png`;
+        const filePath = path.join('images', filename);
+        fs.mkdirSync('images', { recursive: true });
+        fs.writeFileSync(filePath, finalBuffer);
+
+        const uploadResult = await cloudinary.uploader.upload(filePath, { resource_type: 'image' });
+        fs.unlinkSync(filePath);
+
+        thumbnail.image_url = uploadResult.url;
+        thumbnail.isGenerating = false;
+        await thumbnail.save();
+
+        res.json({ message: 'Thumbnail recreated successfully', thumbnail });
+
+    } catch (error: any) {
+        console.error('Error recreating thumbnail:', error);
+        res.status(500).json({ message: error.message });
+    }
+};

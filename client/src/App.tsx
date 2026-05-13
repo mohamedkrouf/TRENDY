@@ -10,6 +10,7 @@ import "./globals.css";
 import LenisScroll from "./components/LenisScroll";
 import { useEffect } from "react";
 import {Toaster} from "react-hot-toast";
+import Recreate from "./pages/Recreate";
 
 export default function App() {
     const pathname = useLocation();
@@ -24,6 +25,7 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/generate" element={<Generate />} />
+                <Route path="/recreate" element={<Recreate />} />
                 <Route path="/generate/:id" element={<Generate />} />
                 <Route path="/my-generations" element={<MyGeneration />} />
                 <Route path="/preview" element={<YtPreview />} />

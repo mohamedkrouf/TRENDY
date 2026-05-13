@@ -156,3 +156,8 @@ adding new packages : axios(to make api calls)(npm install axios react-hot-toast
 
 # now first of all adding the user photo 
 
+
+# for recreate it kinda works but heres what im getting as an error : path Thumbnail validation failed: style: Path `style` is required.
+also when u paset ea rulfetch it and display like the original site do 
+
+

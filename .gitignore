@@ -3,3 +3,4 @@ node_modules
 dist
 notes.md
 service-account.json
+server/service-account.json
